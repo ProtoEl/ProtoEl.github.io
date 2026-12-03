@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9fbff">
+  <meta name="description" content="Proton-Electronics — electronics research and development, embedded engineering, prototyping and manufacturing. Our new website is under construction.">
+  <title>Proton-Electronics | Engineering What's Next</title>
+  <style>
+
+    :root {
+      color-scheme: light;
+      --page: #f9fbff;
+      --white: #ffffff;
+      --ink: #12223a;
+      --ink-soft: #4f6075;
+      --muted: #718198;
+      --blue: #156bdc;
+      --blue-deep: #1053b2;
+      --blue-pale: #eaf3ff;
+      --stroke: #dde6f2;
+      --shadow: 0 22px 65px rgba(33, 66, 104, .075);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-width: 320px; color: var(--ink); background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible { outline: 3px solid #82b6fb; outline-offset: 4px; }
+    ::selection { background: #c8e1ff; color: #0b3b7c; }
+    .page { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; }
+    .page::before {
+      content:""; pointer-events:none; z-index:-1; position:absolute; top:-345px; right:-250px;
+      width: 980px; height: 900px;
+      background: radial-gradient(circle, rgba(207,229,255,.78) 0%, rgba(229,242,255,.36) 38%, transparent 70%);
+    }
+    .wrap { width: min(1180px, calc(100% - 96px)); margin: 0 auto; position: relative; }
+
+    /* A light, restrained navigation bar */
+    .site-header {
+      display:flex; align-items:center; justify-content:space-between; gap:24px;
+      padding:27px 0; border-bottom:1px solid var(--stroke);
+    }
+    .brand { display:inline-flex; align-items:center; gap:12px; white-space:nowrap; font-size:17px; font-weight:780; letter-spacing:-.045em; }
+    .brand strong { color:var(--blue); font-weight:780; }
+    .brand-mark {
+      flex:none; display:grid; place-items:center; width:41px; height:41px;
+      border-radius:12px; border:1px solid #c2d9fb; background:#eaf3ff;
+      box-shadow:0 3px 9px rgba(27,104,200,.06);
+    }
+    .header-right { display:flex; align-items:center; gap:31px; }
+    .header-link { font-size:13px; color:#435773; font-weight:600; transition:color .2s; }
+    .header-link:hover { color:var(--blue); }
+    .header-status {
+      display:flex; align-items:center; gap:10px; white-space:nowrap;
+      color:var(--blue-deep); background:#eaf3ff; border:1px solid #d7e8ff;
+      font-size:10px; font-weight:750; letter-spacing:.09em; text-transform:uppercase;
+      padding:10px 13px; border-radius:50px;
+    }
+    .dot { display:inline-block; flex:none; width:7px; height:7px; border-radius:50%; background:#2780ea; box-shadow:0 0 0 4px #d2e8ff; }
+
+    /* Two-column hero, with bright PCB illustration */
+    .hero {
+      display:grid; grid-template-columns:1.05fr .95fr; align-items:center;
+      gap:clamp(32px,5vw,70px); padding:91px 0 103px; min-height:608px;
+    }
+    .eyebrow {
+      display:flex; gap:12px; align-items:center; width:fit-content;
+      color:#2367bf; font-size:11px; font-weight:750; letter-spacing:.13em; text-transform:uppercase;
+    }
+    .eyebrow::before { content:""; width:28px; height:2px; background:var(--blue); border-radius:2px; }
+    h1 {
+      font-size:clamp(55px,6.1vw,87px); font-weight:760; line-height:1.04;
+      letter-spacing:-.073em; max-width:680px; margin:28px 0 25px;
+    }
+    .hero h1 span { color:var(--blue); }
+    .hero-description { color:var(--ink-soft); font-size:17px; line-height:1.82; max-width:505px; margin:0 0 33px; }
+    .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:23px; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:18px;
+      padding:17px 22px; font-weight:700; font-size:13px; color:#fff;
+      border-radius:8px; border:1px solid var(--blue); background:var(--blue);
+      box-shadow:0 9px 20px rgba(21,107,220,.16); transition:transform .2s,background .2s,box-shadow .2s;
+    }
+    .btn:hover { background:var(--blue-deep); transform:translateY(-2px); box-shadow:0 13px 23px rgba(21,107,220,.2); }
+    .btn svg { transition:transform .2s; }
+    .btn:hover svg { transform:translateX(4px); }
+    .quiet { color:#7588a0; font-size:11px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+
+    .art {
+      position:relative; height:453px; overflow:hidden; border-radius:23px;
+      border:1px solid #c9dcef;
+      background:linear-gradient(148deg,#f1f8ff 0%,#e4f1ff 58%,#cce4fc 100%);
+      box-shadow:0 32px 65px rgba(45,91,145,.14), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    .art::before {
+      content:""; position:absolute; inset:0; opacity:.40; pointer-events:none;
+      background-image:linear-gradient(#a5c8ed 1px,transparent 1px),linear-gradient(90deg,#a5c8ed 1px,transparent 1px);
+      background-size:29px 29px;
+      mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent);
+    }
+    .art::after {
+      content:""; pointer-events:none; position:absolute; inset:0;
+      background:linear-gradient(130deg,rgba(255,255,255,.4),transparent 35%,transparent 70%,rgba(47,119,204,.05));
+    }
+    .art-inner { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 13px 14px rgba(58,106,163,.07)); }
+    .art-top,.art-bottom {
+      position:absolute; z-index:1; left:27px; right:27px; display:flex;
+      justify-content:space-between; gap:12px; font-size:10px; line-height:1.4;
+      letter-spacing:.085em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    }
+    .art-top { top:23px; color:#426d9d; }
+    .art-bottom { bottom:21px; align-items:center; color:#5b81a7; }
+    .art-bottom span:last-child { color:#155fbc; font-weight:800; }
+
+    /* Dedicated under-construction notice */
+    .under { background:#eaf3ff; border-top:1px solid #d5e6fa; border-bottom:1px solid #d5e6fa; padding:29px 0; }
+    .under-inner { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:23px; }
+    .under-icon {
+      display:grid; place-items:center; width:52px; height:52px; border-radius:13px;
+      background:#fff; border:1px solid #cfe2fb; color:var(--blue);
+      box-shadow:0 8px 20px rgba(43,111,191,.07);
+    }
+    .under-copy strong { display:block; font-size:17px; letter-spacing:-.025em; margin-bottom:5px; }
+    .under-copy p { margin:0; color:#56708d; font-size:13px; line-height:1.65; max-width:660px; }
+    .under-label {
+      display:flex; align-items:center; gap:11px; color:var(--blue-deep);
+      border:1px solid #c7dffd; background:rgba(255,255,255,.65); border-radius:50px;
+      padding:11px 14px; white-space:nowrap; font-size:10px; letter-spacing:.1em;
+      font-family:ui-monospace,SFMono-Regular,Consolas,monospace; text-transform:uppercase; font-weight:750;
+    }
+
+    /* Service capabilities */
+    .section { padding:80px 0 93px; }
+    .section-title { display:flex; align-items:end; justify-content:space-between; gap:25px; margin-bottom:31px; }
+    .section-kicker { color:var(--blue); text-transform:uppercase; font-size:11px; font-weight:800; letter-spacing:.14em; margin:0 0 13px; }
+    .section h2 { font-size:clamp(29px,3.1vw,41px); letter-spacing:-.05em; font-weight:735; margin:0; }
+    .section-explain { color:var(--muted); font-size:13px; margin:0 0 4px; }
+    .services { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; }
+    .service {
+      border:1px solid #e0e8f1; border-radius:15px; background:#fff; min-height:228px;
+      padding:25px 23px 26px; box-shadow:0 7px 20px rgba(28,59,98,.03);
+      transition:transform .23s,border-color .23s,box-shadow .23s;
+    }
+    .service:hover { transform:translateY(-4px); border-color:#b9d6f8; box-shadow:var(--shadow); }
+    .service .number { color:#8ba0b9; font-size:10px; font-weight:650; letter-spacing:.075em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .service svg { display:block; color:var(--blue); margin:23px 0 20px; }
+    .service h3 { margin:0 0 9px; font-size:16px; letter-spacing:-.02em; font-weight:740; }
+    .service p { color:#60728a; font-size:12.5px; line-height:1.65; margin:0; }
+    footer {
+      border-top:1px solid var(--stroke); padding:26px 0 36px;
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+      gap:13px; color:#8191a3; font-size:12px;
+    }
+    footer b { color:#314861; font-weight:750; }
+    @media(max-width:1020px) {
+      .wrap{width:calc(100% - 60px)}
+      .hero{gap:27px;padding:83px 0 88px}
+      h1{font-size:clamp(51px,6vw,74px)}
+      .hero-description{font-size:16px}
+      .art{height:393px}
+      .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:720px) {
+      .wrap{width:calc(100% - 38px)}
+      .site-header{padding:20px 0}
+      .brand{font-size:15px}.brand-mark{width:36px;height:36px}
+      .header-link{display:none}.header-status{font-size:9px;padding:9px 11px;letter-spacing:.035em}
+      .hero{grid-template-columns:1fr;gap:40px;padding:70px 0 63px;min-height:0}
+      h1{font-size:clamp(55px,12vw,81px);margin:22px 0 20px}
+      .hero-description{font-size:16px;margin-bottom:28px}
+      .art{height:365px}
+      .under-inner{grid-template-columns:auto 1fr;gap:14px}
+      .under-label{grid-column:2;justify-self:start;margin-top:1px}
+      .section{padding:66px 0 74px}
+      .section-title{display:block}
+      .section-explain{margin:13px 0 0}
+    }
+    @media(max-width:440px) {
+      .brand{font-size:13.3px;gap:8px}
+      .brand-mark{width:34px;height:34px}
+      .header-status{font-size:8px;padding:8px 9px;gap:8px}
+      .hero{padding-top:57px}
+      h1{font-size:clamp(50px,12vw,63px)}
+      .hero-actions{gap:17px}
+      .art{height:300px;border-radius:16px}
+      .art-top,.art-bottom{left:17px;right:17px;font-size:9px}
+      .under{padding:22px 0}
+      .under-icon{width:44px;height:44px}
+      .under-copy strong{font-size:15px}
+      .under-copy p{font-size:12px}
+      .services{grid-template-columns:1fr}
+      .service{min-height:0}
+      footer{line-height:1.8}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Proton-Electronics home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 25 25" fill="none"><path d="M5 20V5H13.8C17.5 5 20 7.4 20 10.9C20 14.4 17.5 16.5 13.8 16.5H10.4" stroke="#156BDC" stroke-width="2.4" stroke-linejoin="round"/><circle cx="5" cy="20" r="2.1" fill="#156BDC"/><circle cx="20" cy="10.9" r="1.7" fill="#156BDC"/></svg>
+          </span>
+          <span>PROTON<strong>-ELECTRONICS</strong></span>
+        </a>
+        <div class="header-right">
+          <a href="#capabilities" class="header-link">What we do ?</a>
+          <span class="header-status"><span class="dot"></span> Website in progress</span>
+        </div>
+      </header>
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div>
+            <div class="eyebrow">Engineering · R&amp;D · Manufacturing</div>
+            <h1 id="hero-title">Engineering<br>what's <span>next.</span></h1>
+            <p class="hero-description">From the first schematic to a finished product. We bring together electronic design, embedded development, prototyping, and manufacturing.</p>
+            <div class="hero-actions">
+              <a href="#capabilities" class="btn">Explore our capabilities
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <span class="quiet">// Innovation in progress</span>
+            </div>
+          </div>
+          <div class="art" role="img" aria-label="Stylized electronic circuit board design with a glowing microchip">
+            <div class="art-top"><span>HARDWARE / 001</span><span>PROTON ELECTRONICS</span></div>
+            <svg class="art-inner" viewBox="0 0 510 453" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="chip" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#255F9D"/><stop offset="1" stop-color="#0D326A"/></linearGradient>
+                <radialGradient id="halo"><stop stop-color="#5B9CEC" stop-opacity=".28"/><stop offset="1" stop-color="#156BDC" stop-opacity="0"/></radialGradient>
+              </defs>
+              <circle cx="258" cy="229" r="195" fill="url(#halo)"/>
+              <g stroke="#77A7D4" stroke-width="2" opacity=".75" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M0 105H115l38 38h58"/><path d="M0 145h84l42 42h82"/><path d="M0 315h98l43-43h70"/><path d="M0 355h122l45-45h54"/>
+                <path d="M510 92H413l-47 47h-65"/><path d="M510 147h-93l-45 45h-70"/><path d="M510 312H405l-43-43h-61"/><path d="M510 365h-97l-50-50h-62"/>
+                <path d="M165 0v92l45 45v43"/><path d="M230 0v102l22 22v51"/><path d="M332 0v98l-35 35v44"/><path d="M160 453v-101l47-47v-33"/><path d="M257 453v-125"/><path d="M347 453v-94l-45-45v-42"/>
+              </g>
+              <g stroke="#5F93C9" stroke-width="2" fill="#E3F2FF"><circle cx="84" cy="145" r="5"/><circle cx="97" cy="315" r="5"/><circle cx="413" cy="92" r="5"/><circle cx="405" cy="312" r="5"/><circle cx="165" cy="92" r="5"/><circle cx="347" cy="359" r="5"/></g>
+              <g transform="translate(191 166)">
+                <rect x="-9" y="-9" width="145" height="145" rx="16" fill="#BED8F5" stroke="#447FC2" stroke-width="1.5"/>
+                <rect x="0" y="0" width="127" height="127" rx="12" fill="url(#chip)" stroke="#4E95EC" stroke-width="1.5"/>
+                <rect x="12" y="12" width="103" height="103" rx="6" fill="none" stroke="#6D9CCC" stroke-dasharray="3 6"/>
+                <g stroke="#3177C4" stroke-width="4" stroke-linecap="round"><path d="M17 -18v18M47 -18v18M80 -18v18M111 -18v18M17 127v18M47 127v18M80 127v18M111 127v18M-18 18H0M-18 48H0M-18 80H0M-18 111H0M127 18h18M127 48h18M127 80h18M127 111h18"/></g>
+                <path d="M43 88V39h30c15 0 24 9 24 22S88 83 73 83H58" fill="none" stroke="#D6EBFF" stroke-width="7" stroke-linejoin="round"/>
+                <circle cx="43" cy="88" r="5" fill="#D6EBFF"/>
+              </g>
+              <g fill="#3479C9"><circle cx="0" cy="105" r="3"/><circle cx="510" cy="147" r="3"/><circle cx="510" cy="365" r="3"/><circle cx="230" cy="0" r="3"/><circle cx="257" cy="453" r="3"/><circle cx="0" cy="355" r="3"/></g>
+              <g font-size="9" font-family="monospace" letter-spacing="1.5" fill="#4E7DA8"><text x="18" y="87">TP_01</text><text x="428" y="298">IO_24</text><text x="111" y="401">R&amp;D</text></g>
+            </svg>
+            <div class="art-bottom"><span>DESIGN ? PROTOTYPE ? PRODUCTION</span><span>? ACTIVE</span></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <section class="under" aria-label="Website construction status">
+      <div class="wrap under-inner">
+        <div class="under-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m10.4 3.1 3.2 0 .7 2.4 2.1.9 2.2-1.2 2.2 2.2-1.2 2.2.9 2.1 2.4.7v3.2l-2.4.7-.9 2.1 1.2 2.2-2.2 2.2-2.2-1.2-2.1.9-.7 2.4h-3.2l-.7-2.4-2.1-.9-2.2 1.2-2.2-2.2 1.2-2.2-.9-2.1-2.4-.7v-3.2l2.4-.7.9-2.1-1.2-2.2 2.2-2.2 2.2 1.2 2.1-.9.7-2.4Z" transform="translate(0 -1.5) scale(.95)"/><circle cx="12" cy="12" r="3.3"/></svg></div>
+        <div class="under-copy"><strong>Our website is under construction.</strong><p>We're creating a new digital home for Proton-Electronics. More details about our work and services are coming soon.</p></div>
+        <div class="under-label"><span class="dot"></span> Coming soon</div>
+      </div>
+    </section>
+    <div class="wrap">
+      <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+        <div class="section-title">
+          <div><p class="section-kicker">Our expertise</p><h2 id="capabilities-title">Built for the full product journey.</h2></div>
+          <p class="section-explain">From idea to reality. From prototype to scale.</p>
+        </div>
+        <div class="services">
+          <article class="service"><span class="number">01 / HARDWARE</span>
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="16" height="16" rx="2"/><path d="M11 0v7m8-7v7M11 23v7m8-7v7M0 11h7m-7 8h7m16-8h7m-7 8h7"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>
+            <h3>Electronics R&amp;D</h3><p>Circuit design, PCB development, and hardware validation.</p></article>
+          <article class="service"><span class="number">02 / SOFTWARE</span>
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11 7 3 15l8 8m8-16 8 8-8 8M17 3l-4 24"/></svg>
+            <h3>Embedded Systems</h3><p>Firmware, device communication, and system integration.</p></article>
+          <article class="service"><span class="number">03 / DEVELOPMENT</span>
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 24h22M8 20V5h14v15H8Zm6 4v-4m2 4v-4M4 10h4m14 0h4M4 15h4m14 0h4"/><circle cx="15" cy="12.5" r="3"/></svg>
+            <h3>Prototyping</h3><p>Proofs of concept, iteration, and engineering verification.</p></article>
+          <article class="service"><span class="number">04 / PRODUCTION</span>
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 26V12l8 5v-5l8 5V8h8v18H3ZM19 8V3h8v5M8 21h3m4 0h3m4 0h2"/></svg>
+            <h3>Manufacturing</h3><p>Electronics assembly, testing, and production support.</p></article>
+        </div>
+      </section>
+      <footer><span><b>PROTON-ELECTRONICS</b> · Engineering the future.</span><span>© <span id="year">2026</span> Proton-Electronics. All rights reserved.</span></footer>
+    </div>
+  </div>
+  <script>document.getElementById('year').textContent = String(new Date().getFullYear());</script>
+</body>
+</html>
